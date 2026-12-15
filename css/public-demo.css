@@ -1,0 +1,106 @@
+/* MobileFR3DuoSim – öffentliche Demo-Fassung: Startbildschirm (nur im Build von tools/build-public-demo.js) */
+.public-demo .demo-wrap,
+.public-demo #tabs {
+  display: none !important;
+}
+.pd-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at 50% 35%, rgba(18, 21, 26, 0.86), rgba(10, 12, 15, 0.97));
+  backdrop-filter: blur(3px);
+  color: #e4e8ef;
+}
+.pd-gate.show {
+  display: flex;
+}
+.pd-card {
+  width: min(680px, 100%);
+  padding: 28px 30px 22px;
+  border: 1px solid #2d3440;
+  border-radius: 16px;
+  background: #191d24;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+.pd-kicker {
+  color: #19b6ae;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pd-card h1 {
+  margin: 6px 0 10px;
+  font-size: 26px;
+  line-height: 1.2;
+}
+.pd-card p {
+  margin: 0 0 16px;
+  color: #c3cad6;
+  line-height: 1.55;
+}
+.pd-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 4px 0 16px;
+}
+.pd-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid #2d3440;
+  border-radius: 12px;
+  background: #20252e;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pd-btn:first-child {
+  border-color: #19b6ae;
+  background: #19b6ae;
+  color: #062a28;
+}
+.pd-btn:hover {
+  filter: brightness(1.1);
+}
+.pd-btn b {
+  font-size: 16px;
+}
+.pd-btn small {
+  font-size: 12.5px;
+  line-height: 1.4;
+  opacity: 0.85;
+}
+.pd-card .pd-hint {
+  font-size: 13px;
+  color: #8f9aab;
+}
+.pd-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid #2d3440;
+  font-size: 12.5px;
+  color: #8f9aab;
+}
+.pd-foot a {
+  color: #a5f3ef;
+  text-decoration: none;
+}
+.pd-foot a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 560px) {
+  .pd-btns {
+    grid-template-columns: 1fr;
+  }
+}

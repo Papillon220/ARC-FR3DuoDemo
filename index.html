@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mobile FR3 Duo – Demo · ARC DHBW Stuttgart</title>
+    <script>
+      // Farbschema vor dem ersten Zeichnen setzen (kein Aufblitzen)
+      try {
+        const t = JSON.parse(localStorage.getItem('fr3duo-sim:theme'));
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        const env = JSON.parse(localStorage.getItem('fr3duo-sim:envDark')); // Standard (nichts gespeichert): abgedunkelt, höherer Kontrast
+        if (env === null || env) document.documentElement.dataset.env = 'dark';
+      } catch (e) {
+        /* Standard: dunkel */
+      }
+    </script>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/public-demo.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+          <rect x="6" y="23" width="20" height="5" rx="1.5" fill="currentColor" />
+          <rect x="14" y="9" width="4" height="14" fill="currentColor" opacity="0.7" />
+          <path d="M14 11 L8 15 L5 11 M18 11 L24 15 L27 11" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="16" cy="8" r="2.2" fill="currentColor" />
+        </svg>
+        <span>MobileFR3DuoSim</span>
+      </div>
+      <nav class="tabs" id="tabs" role="tablist"></nav>
+      <div class="author">
+        <span class="author-name">Prof. Dr.-Ing. Frank Bender</span>
+        <span class="author-meta">DHBW Stuttgart · Letzte Änderung: <time class="last-modified">–</time> · <span class="version"></span></span>
+      </div>
+      <div class="demo-wrap">
+        <button class="demo-btn" id="demoBtn" type="button" title="Demo auswählen: Vollbild mit eingeblendeter Kopfkamera – Esc beendet">▶ Demo ▾</button>
+        <div class="demo-menu" id="demoMenu" role="menu">
+          <button type="button" data-demo="labor" role="menuitem">Labor: Holen &amp; Ablegen<small>Endlos-Missionen: Würfel zwischen den Tischen, Tablett und Kiste zweiarmig</small></button>
+          <button type="button" data-demo="sort" role="menuitem">Würfel sortieren &amp; einlagern<small>Farbige Würfel in zwei Kisten mit Farbkennung sortieren, Kisten ins markierte Regalfach bringen (Fahrt um Hindernisse) – jede Runde neu gemischt</small></button>
+        </div>
+      </div>
+      <div class="theme-btns">
+        <button class="theme-btn env-btn" id="envBtn" type="button" title="Umgebung abdunkeln (besserer Kontrast zum Roboter)">◐</button>
+        <button class="theme-btn" id="themeBtn" type="button" title="Hell / Dunkel umschalten"></button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="side side-left">
+        <div class="tabpanes" id="panes"></div>
+      </aside>
+      <section class="stage">
+        <div class="toolbar" id="toolbar"></div>
+        <div id="viewport">
+          <div class="hud" id="hud"></div>
+          <div class="hud-right" id="hudRight"></div>
+          <div class="help-hint" id="helpHint">Maus: links drehen · rechts verschieben · Rad zoomen · P: Simulation anhalten · Leertaste: Bewegung anhalten · 1–9: Ansichten · F1: Vollbild</div>
+          <div class="rec-badge" id="recBadge"></div>
+          <div class="demo-banner">
+            <div><b>Mobile FR3 Duo</b> – <span id="demoTitle">Mobile Manipulation</span></div>
+            <div class="demo-author">Prof. Dr.-Ing. Frank Bender · DHBW Stuttgart · <span class="version"></span></div>
+          </div>
+          <button class="demo-exit" type="button" onclick="FD.ui.stopDemo()" title="Demo beenden (Esc)">✕ Demo beenden (Esc)</button>
+          <div class="demo-views" id="demoViews" title="Perspektive wählen – zusätzlich mit der Maus drehen (links), verschieben (rechts), zoomen (Rad); Tasten 1–0"></div>
+        </div>
+        <div class="scope" id="scope"></div>
+      </section>
+      <aside class="side side-right" id="envPanel"></aside>
+      <aside class="side side-right fr3-right" id="fr3Panel"></aside>
+      <aside class="side side-right" id="slamPanel"></aside>
+    </main>
+    <div id="toast" class="toast"></div>
+
+    <!-- Bibliotheken (Internetverbindung erforderlich) -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/TransformControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+
+    <!-- Simulator -->
+    <script src="js/core.js"></script>
+    <script src="js/kinematics.js"></script>
+    <script src="js/trajectory.js"></script>
+    <script src="js/world.js"></script>
+    <script src="js/sim.js"></script>
+    <script src="js/loc.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/task.js"></script>
+    <script src="js/missions.js"></script>
+    <script src="js/gello.js"></script>
+    <script src="js/view3d.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/gamepad.js"></script>
+    <script src="js/armdemo-roadmap.js"></script>
+    <script src="js/armdemo.js"></script>
+    <script src="js/twin.js"></script>
+    <script src="js/slam.js"></script>
+    <script src="js/ui-overview.js"></script>
+    <script src="js/ui-manual.js"></script>
+    <script src="js/ui-kin.js"></script>
+    <script src="js/ui-nav.js"></script>
+    <script src="js/ui-slam.js"></script>
+    <script src="js/ui-mm.js"></script>
+    <script src="js/ui-teach.js"></script>
+    <script src="js/ui-gello.js"></script>
+    <script src="js/ui-env.js"></script>
+    <script src="js/ui-fr3.js"></script>
+    <script src="js/public-demo.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
