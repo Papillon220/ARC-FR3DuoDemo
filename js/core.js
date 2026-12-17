@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const FD = (window.FD = window.FD || {});
-  FD.VERSION = 'V1.7'; // Programmversion (Kopfzeile und Demo-Banner werden beim Start daraus gesetzt)
+  FD.VERSION = 'V1.7.1'; // Programmversion (Kopfzeile und Demo-Banner werden beim Start daraus gesetzt)
   // Datum der letzten Änderung: jüngster Zeitstempel von Seite, Skripten und Stylesheets (Server-Header „Last-Modified“);
   // ohne Webserver (file://) gilt das Änderungsdatum der HTML-Datei
   FD.showLastModified = function () {
